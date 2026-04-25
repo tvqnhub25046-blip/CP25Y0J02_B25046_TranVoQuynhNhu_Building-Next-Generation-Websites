@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yose Artist Portfolio | Character Illustration</title>
+    
+    <link href="https://googleapis.com" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-kem: #f4eee0;
+            --cobalt: #1a3c5a;
+            --bac: #e0e0e0;
+            --crimson: #b32d2d; 
+            --font-h1: 'Ma Shan Zheng', cursive;
+            --font-accent: 'Zhi Mang Xing', cursive;
+            --font-content: 'Charm', cursive;
+            --font-quote: 'Long Cang', cursive;
+            --font-body: 'Noto Serif SC', serif;
+        }
+
+        
+        html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: var(--bg-kem);
+            /* Texture vân giấy xuyến chỉ */
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://w3.org id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E");
+            color: var(--cobalt);
+            font-family: var(--font-body);
+            overflow: hidden;
+            position: relative;
+        }
+
+        
+        .bg-pattern { position: fixed; width: 450px; height: 450px; z-index: -1; opacity: 0.12; pointer-events: none; }
+        .p-tl { top: -50px; left: 160px; transform: rotate(180deg); }
+        .p-br { bottom: -50px; right: -50px; }
+
+        
+        nav {
+            width: 155px; height: 100vh; position: fixed; left: 0; top: 0;
+            background: var(--cobalt);
+            /* Texture gấm lụa */
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://w3.org d='M20 20.5V18H0v-2h20v-2H0v-2h20v-2H0V8h20V6H0V4h20V2H0V0h22v20h2V0h2v20h2V0h2v20h2V0h2v20h2V0h2v22H0v-2h20v.5zM20 40v-2H0v-2h20v-2H0v-2h20v-2H0v-2h20v-2H0v-2h20v-2H0v-2h20V22h2v18h2v-18h2v18h2v-18h2v18h2v-18h2v18h2v-18h2v20H0v-2h20z' fill='%23ffffff' fill-opacity='0.05'/%3E%3C/svg%3E");
+            border-right: 2px solid var(--bac);
+            display: flex; flex-direction: column; justify-content: space-between; 
+            align-items: center; z-index: 1001; padding: 35px 0;
+            box-shadow: 10px 0 30px rgba(0,0,0,0.4);
+        }
+
+        .nav-links, .nav-socials { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 12px; 
+            width: 100%; 
+            align-items: center; 
+        }
+
+        
+        nav a, .nav-socials a {
+            color: var(--bac);
+            text-decoration: none;
+            padding: 10px 0;
+            font-family: var(--font-h1);
+            font-size: 0.9rem;
+            text-align: center;
+            width: 85%; 
+            border: 1px solid var(--bac);
+            outline: 1px solid var(--bac);
+            outline-offset: -4px;
+            transition: 0.3s;
+            background: rgba(0,0,0,0.3);
+            display: block;
+            white-space: nowrap;
+        }
+
+       
+        .nav-socials a {
+            font-family: var(--font-body);
+            font-size: 0.65rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        nav a:hover, .nav-socials a:hover {
+            background: var(--crimson);
+            color: white;
+            transform: scale(1.05);
+            outline-color: white;
+        }
+
+       
+        main { margin-left: 155px; width: calc(100% - 155px); height: 100vh; overflow-y: scroll; scroll-snap-type: y mandatory; }
+        section { height: 100vh; width: 100%; display: flex; justify-content: center; align-items: center; scroll-snap-align: start; position: relative; padding: 40px; }
+
+        .outer-border {
+            width: 90%; max-width: 1050px; height: 85vh; padding: 15px;
+            border: 2px solid var(--crimson); position: relative;
+            display: flex; justify-content: center; align-items: center;
+        }
+        .content-frame {
+            width: 100%; height: 100%; padding: 45px;
+            background: rgba(255, 255, 255, 0.5);
+            background-image: repeating-linear-gradient(45deg, rgba(0,0,0,0.01) 0px, rgba(0,0,0,0.01) 1px, transparent 1px, transparent 4px);
+            border: 10px double var(--cobalt); position: relative;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            box-shadow: 20px 20px 50px rgba(0,0,0,0.05); overflow: hidden;
+        }
+
+        .seal-tyx {
+            position: absolute; bottom: 40px; right: 40px; width: 90px; height: 90px;
+            border: 4px solid var(--crimson); color: var(--crimson); font-family: var(--font-h1);
+            display: flex; align-items: center; justify-content: center; font-size: 1.5rem;
+            line-height: 1; text-align: center; transform: rotate(-15deg) scale(2.5); opacity: 0; z-index: 5;
+        }
+        section.active .seal-tyx { animation: gentleStamp 1s forwards; animation-delay: 0.5s; }
+        @keyframes gentleStamp { 0% { transform: rotate(-10deg) scale(2.2); opacity: 0; } 100% { transform: rotate(-15deg) scale(1); opacity: 0.7; } }
+
+        .yose-title { font-family: var(--font-accent); font-size: clamp(2.2rem, 5vw, 4rem); color: var(--crimson); text-align: center; line-height: 1.3; text-shadow: 1px 1px 0px var(--bac); }
+        .home-quote { font-family: var(--font-quote); font-size: 2.2rem; color: var(--crimson); opacity: 0.9; margin-top: 20px; }
+        h2 { font-family: var(--font-h1); font-size: 3.5rem; color: var(--crimson); text-align: center; margin-bottom: 25px; }
+
+        .avatar-circle { width: 280px; height: 280px; border-radius: 50%; border: 8px double var(--cobalt); background: white; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-family: var(--font-h1); font-size: 3rem; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 100%; height: 100%; max-width: 850px; z-index: 1; }
+        .work-box { border: 2px solid var(--cobalt); background: rgba(255,255,255,0.2); overflow: hidden; display: flex; align-items: center; justify-content: center; transition: 0.4s; }
+        .work-box img { width: 100%; height: 100%; object-fit: cover; transition: 0.6s; }
+        .work-box:hover img { transform: scale(1.1); }
+        .work-box:hover { border-color: var(--crimson); transform: translateY(-5px); }
+
+        .leaf { position: fixed; top: -50px; width: 6px; height: 22px; background: white; border-radius: 100% 0 100% 0; pointer-events: none; z-index: 2000; box-shadow: 0 0 10px white; animation: fall linear forwards; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg) translateX(120px); opacity: 0.1; } }
+    </style>
+</head>
+<body>
+
+    <svg class="bg-pattern p-tl" viewBox="0 0 200 200"><g fill="none" stroke="#1a3c5a" stroke-width="1.5"><path d="M0,20 Q50,0 100,20 T200,20" opacity="0.4"/><circle cx="50" cy="150" r="40" opacity="0.15"/></g></svg>
+    <svg class="bg-pattern p-br" viewBox="0 0 200 200"><g fill="none" stroke="#1a3c5a" stroke-width="1.5"><path d="M0,150 Q50,130 100,150 T200,150" opacity="0.3"/><circle cx="100" cy="100" r="60" opacity="0.12"/></g></svg>
+
+    <nav>
+        <div class="nav-links">
+            <a href="#home">TRANG CHỦ</a>
+            <a href="#about">GIỚI THIỆU</a>
+            <a href="#works">TÁC PHẨM</a>
+            <a href="#contact">LIÊN HỆ</a>
+        </div>
+        
+        <div class="nav-socials">
+            <a href="https://www.facebook.com/yose.123405/directory_names" target="_blank">Facebook</a>
+            <a href="https://www.instagram.com/yose.tyx/" target="_blank">Instagram</a>
+            <a href="https://x.com/yoe_12301" target="_blank">X.com</a>
+            <a href="mailto:wainn2468@gmail.com">Gmail</a>
+        </div>
+    </nav>
+
+    <main id="main-container">
+        <section id="home" class="active">
+            <div class="outer-border">
+                <div class="content-frame">
+                    <h1 class="yose-title">Lời mở đầu</h1>
+                    <div style="font-family: var(--font-content); font-size: 1.65rem; color: var(--cobalt); margin: 20px 0; max-width: 800px; text-align: center; line-height: 1.6; font-weight: 500;">
+                        Minh họa nhân vật không chỉ là tạo ra những đường nét, mà là hành trình thổi hồn vào hư ảo. Mỗi nhân vật mang trong mình một câu chuyện riêng biệt, kết nối thực tại và mộng tưởng.
+                    </div>
+                    <p class="home-quote">"Mượn nhành liễu trắng vẽ nên những giấc mơ"</p>
+                    <div class="seal-tyx">TYX<br>印</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="outer-border">
+                <div class="content-frame">
+                    <h2>Họa Giả</h2>
+                    <div style="display: flex; align-items: center; gap: 50px; width: 100%; max-width: 950px;">
+                        <div class="avatar-circle"><img src="img/Ảnh chụp màn hình 2026-04-24 230821.png" alt=""></div>
+                        <div style="line-height: 2.2; font-size: 1.15rem; border-left: 4px solid var(--crimson); padding-left: 30px; text-align: justify;">
+                            <p>Chào bạn, tôi là <strong>Yose</strong>.Sinh năm 2007, là sinh viên năm nhất ngành mỹ thuật đa phương tiện tại Cusc. Sở thích của tôi là nhìn ngắm phong cảnh thiên nhiên và vẽ tranh minh họa nhân vật.</p>
+                            <p style="margin-top: 15px;">Trong quá trình sáng tác, tôi sử dụng thành thạo bộ công cụ <strong>Adobe</strong> chuyên dụng để mang lại chất lượng mĩ thuật cao nhất.</p>
+                        </div>
+                    </div>
+                    <div class="seal-tyx">TYX<br>印</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="works">
+            <div class="outer-border">
+                <div class="content-frame">
+                    <h2>Họa Tuyển</h2>
+                    <div class="work-grid">
+                        <div class="work-box"><img src="img/Ảnh chụp màn hình 2026-04-22 233814.png" alt="1"></div>
+                        <div class="work-box"><img src="img/Ảnh chụp màn hình 2026-04-22 233924.png" alt="2"></div>
+                        <div class="work-box"><img src="img/Ảnh chụp màn hình 2026-04-22 234106.png" alt="3"></div>
+                        <div class="work-box"><img src="img/Ảnh chụp màn hình 2026-04-22 234554.png" alt="4"></div>
+                    </div>
+                    <div class="seal-tyx">TYX<br>印</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="outer-border">
+                <div class="content-frame">
+                    <h2>Kết Duyên</h2>
+                    <form action="https://formspree.io" method="POST" style="display: grid; gap: 20px; width: 100%; max-width: 550px;">
+                        <input type="text" name="name" placeholder="Quý danh của bạn..." required style="background: transparent; border: none; border-bottom: 2px solid var(--cobalt); padding: 10px; outline: none; font-size: 1rem;">
+                        <input type="email" name="email" placeholder="Email của bạn..." required style="background: transparent; border: none; border-bottom: 2px solid var(--cobalt); padding: 10px; outline: none; font-size: 1rem;">
+                        <textarea name="message" rows="3" placeholder="Lời nhắn gửi tới họa sĩ..." required style="background: transparent; border: none; border-bottom: 2px solid var(--cobalt); padding: 10px; outline: none; font-size: 1rem;"></textarea>
+                        <button type="submit" style="background: var(--crimson); color: white; border: none; padding: 15px; font-family: var(--font-h1); font-size: 1.8rem; cursor: pointer;">GỬI THƯ NGAY</button>
+                    </form>
+                    <div class="seal-tyx">TYX<br>印</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const container = document.getElementById('main-container');
+        const sections = document.querySelectorAll('section');
+        container.addEventListener('scroll', () => {
+            sections.forEach(sec => {
+                const rect = sec.getBoundingClientRect();
+                if (rect.top >= -window.innerHeight / 2 && rect.top <= window.innerHeight / 2) sec.classList.add('active');
+                else sec.classList.remove('active');
+            });
+        });
+        function createLeaf() {
+            const leaf = document.createElement('div');
+            leaf.classList.add('leaf');
+            leaf.style.left = Math.random() * 100 + 'vw';
+            const duration = Math.random() * 4 + 6 + 's';
+            leaf.style.animationDuration = duration;
+            document.body.appendChild(leaf);
+            setTimeout(() => leaf.remove(), 10000);
+        }
+        setInterval(createLeaf, 900);
+    </script>
+</body>
+</html>
